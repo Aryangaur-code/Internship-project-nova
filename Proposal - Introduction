@@ -1,0 +1,16 @@
+# Nova Employee Verification Portal — One-Page Proposal (Part D)
+
+## The hook
+An employee opens the portal within 24 hours because the message leads with an immediate, personal stake: **"Your health coverage starts 1 April – check your details"** alongside a **2-minute time estimate** and a three-step checklist. Instead of asking employees to fill out a blank corporate spreadsheet, their existing dummy roster record is pre-loaded so they only confirm or fix typos in their name, date of birth, contact number, and dependents—giving them the direct benefit of preventing claim delays or rejected enrollment cards on 1 April.
+
+## The social reward
+Employees see live, clearly labelled **demo team completion progress** (overall percentage plus department-by-department bars and a friendly team leaderboard) right on the welcome screen and team progress view. Highlighting aggregate momentum—such as *"53% of the demo team has verified"* and positive team milestones (*Leading*, *Strong momentum*)—creates peer encouragement to help one's department reach 100% without naming, ranking, or shaming individual employees who are still pending.
+
+## The guardrail
+The portal strictly collects **identity and dependent roster fields only** (dummy employee ID, name, date of birth, contact number, relationship, and dependent name/DOB). It never requests diagnoses, medical history, treatment details, or other protected health information. All prototype records use fictional dummy data (`DEMO1001`–`DEMO1030`), individual employee screens never expose another employee's record, team progress displays aggregate counts only, and every screen labels the app as a **demo prototype** rather than a live insurer submission channel.
+
+## The impact
+**Testable hypothesis (not a proven result):** Replacing passive email/spreadsheet sign-offs with a mobile-first, pre-populated self-verification check with inline date/field validation is hypothesized to cut the baseline **15% roster error rate** roughly in half—to an estimated **~6%–8% error rate**—by catching missing fields, swapped day/month DOB formats, and unrecorded spouse or child additions before HR transmits the roster to Nova.
+
+## The pilot
+To validate this hypothesis before a full rollout, run a controlled pilot on one representative cohort (for example, two departments such as Sales and Engineering) and compare outcomes against a comparable baseline cohort using the standard HR spreadsheet process over the same deadline window. Measure five concrete metrics: **(1) 24-hour and final completion rate**, **(2) missing required fields**, **(3) DOB format/typo corrections caught**, **(4) spouse/child dependent additions submitted**, and **(5) post-submission insurer rejection rate** returned by Nova.
