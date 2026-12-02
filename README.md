@@ -1,6 +1,6 @@
 # Nova Employee Verification Portal (Prototype)
 
-A mobile-first **React + Vite + Tailwind CSS** employee self-verification prototype built for **Renewal Rush 45K — Part D**. Designed with a clean black/neutral UI so employees can confirm or correct their personal and dependent roster details in ~2 minutes before HR submits the renewal roster to Nova.
+A mobile-first **React + Vite + Tailwind CSS** employee self-verification prototype built for **Renewal Rush 45K - Part D**. Designed with a clean black/neutral UI so employees can confirm or correct their personal and dependent roster details in ~2 minutes before HR submits the renewal roster to Nova.
 
 > **Prototype & Privacy Notice**
 > - Uses **synthetic dummy data only** (`employee_dummy_data.json`, records `DEMO1001`–`DEMO1030`).
@@ -120,7 +120,7 @@ Open `http://localhost:5173/` in your browser (test both mobile ~375px width and
 
 ---
 
-## Deploy to Vercel
+## Deploying to Vercel
 
 1. Push this repository to GitHub (`.gitignore` already excludes `node_modules/` and `dist/`).
 2. Log in to [Vercel](https://vercel.com/) and click **Add New → Project**.
