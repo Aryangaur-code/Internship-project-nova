@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import {
   isValidIsoDate,
   validateDependent,
+  validateLoginCredentials,
   validatePersonalDetails,
 } from '../src/utils/validation.js';
 import {
@@ -131,4 +132,47 @@ test('generateCsvContent produces exact columns, one row per covered person, and
   assert.equal(lines.length, 4); // header + 3 covered-person rows
   assert.equal(lines[0], CSV_HEADERS.join(','));
   assert.ok(lines[2].includes('"Ananya, Mehta"'));
+});
+
+test('validateLoginCredentials requires matching associated demo employee info', () => {
+  const roster = [
+    {
+      employee_id: 'DEMO1004',
+      employee_name: 'Aryan Gaur',
+      employee_dob: '1999-06-25',
+      contact_number: '0000001004',
+    },
+  ];
+
+  const emptyResult = validateLoginCredentials(
+    { employee_id: '', employee_name: '', employee_dob: '', contact_number: '' },
+    roster
+  );
+  assert.equal(emptyResult.matchedEmployee, null);
+  assert.ok(emptyResult.errors.employee_id);
+  assert.ok(emptyResult.errors.employee_name);
+
+  const mismatchResult = validateLoginCredentials(
+    {
+      employee_id: 'DEMO1004',
+      employee_name: 'Aryan Gaur',
+      employee_dob: '1999-06-24',
+      contact_number: '0000001004',
+    },
+    roster
+  );
+  assert.equal(mismatchResult.matchedEmployee, null);
+  assert.ok(mismatchResult.errors.form);
+
+  const okResult = validateLoginCredentials(
+    {
+      employee_id: 'demo1004',
+      employee_name: '  aryan gaur ',
+      employee_dob: '1999-06-25',
+      contact_number: '0000001004',
+    },
+    roster
+  );
+  assert.deepEqual(okResult.errors, {});
+  assert.equal(okResult.matchedEmployee.employee_id, 'DEMO1004');
 });
