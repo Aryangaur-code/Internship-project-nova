@@ -133,3 +133,57 @@ export function validateDependent(dep) {
 
   return errors;
 }
+
+/**
+ * Validates login form fields and matches the user's associated record in the demo roster.
+ * Returns { errors, matchedEmployee }.
+ */
+export function validateLoginCredentials(values, roster) {
+  const errors = {};
+  const employeeId = String(values.employee_id || '').trim();
+  const employeeName = String(values.employee_name || '').trim();
+  const employeeDob = String(values.employee_dob || '').trim();
+  const contactNumber = String(values.contact_number || '').replace(/[\s-]/g, '').trim();
+
+  if (!employeeId) {
+    errors.employee_id = 'Dummy Employee ID is required (e.g., DEMO1004).';
+  }
+  if (!employeeName) {
+    errors.employee_name = 'Full name is required.';
+  }
+  if (!employeeDob) {
+    errors.employee_dob = 'Date of birth is required (YYYY-MM-DD).';
+  } else if (!isValidIsoDate(employeeDob)) {
+    errors.employee_dob = 'Enter a valid date in YYYY-MM-DD format.';
+  }
+  if (!contactNumber) {
+    errors.contact_number = 'Demo contact number is required.';
+  } else if (!/^\d{10}$/.test(contactNumber)) {
+    errors.contact_number = 'Enter a 10-digit placeholder number (e.g., 0000001004).';
+  }
+
+  if (Object.keys(errors).length > 0) {
+    return { errors, matchedEmployee: null };
+  }
+
+  const candidate = roster.find(
+    (emp) => emp.employee_id.toLowerCase() === employeeId.toLowerCase()
+  );
+
+  if (
+    !candidate ||
+    candidate.employee_name.trim().toLowerCase() !== employeeName.toLowerCase() ||
+    candidate.employee_dob !== employeeDob ||
+    candidate.contact_number.replace(/[\s-]/g, '').trim() !== contactNumber
+  ) {
+    return {
+      errors: {
+        form: 'The entered Employee ID, Name, Date of Birth, or Contact Number does not match a demo roster record.',
+      },
+      matchedEmployee: null,
+    };
+  }
+
+  return { errors: {}, matchedEmployee: candidate };
+}
+

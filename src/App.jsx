@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import Navbar from './components/Navbar';
+import LoginScreen from './components/LoginScreen';
 import WelcomeScreen from './components/WelcomeScreen';
 import PersonalDetailsScreen from './components/PersonalDetailsScreen';
 import DependentsScreen from './components/DependentsScreen';
@@ -9,9 +10,11 @@ import HrAdminScreen from './components/HrAdminScreen';
 import {
   generateReferenceNumber,
   loadActiveEmployeeId,
+  loadLoggedInState,
   loadRoster,
   resetRoster,
   saveActiveEmployeeId,
+  saveLoggedInState,
   saveRoster,
 } from './utils/storage';
 
@@ -32,6 +35,7 @@ export default function App() {
   const [activeEmployeeId, setActiveEmployeeId] = useState(() =>
     loadActiveEmployeeId(loadRoster())
   );
+  const [isLoggedIn, setIsLoggedIn] = useState(() => loadLoggedInState());
   const [activeTab, setActiveTab] = useState('employee');
   const [employeeStep, setEmployeeStep] = useState('welcome');
   const [draft, setDraft] = useState(null);
@@ -42,6 +46,28 @@ export default function App() {
 
   const handleSelectTab = (tab) => {
     setActiveTab(tab);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const handleLoginSuccess = (matchedEmployee) => {
+    setActiveEmployeeId(matchedEmployee.employee_id);
+    saveActiveEmployeeId(matchedEmployee.employee_id);
+    setIsLoggedIn(true);
+    saveLoggedInState(true);
+    setDraft(null);
+    setConfirmedResult(null);
+    setEmployeeStep('welcome');
+    setActiveTab('employee');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const handleLogout = () => {
+    setIsLoggedIn(false);
+    saveLoggedInState(false);
+    setDraft(null);
+    setConfirmedResult(null);
+    setEmployeeStep('welcome');
+    setActiveTab('employee');
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
@@ -129,54 +155,62 @@ export default function App() {
     <div className="flex min-h-screen flex-col bg-slate-50">
       <Navbar
         activeTab={activeTab}
+        isLoggedIn={isLoggedIn}
         onSelectTab={handleSelectTab}
         onGoHome={handleReturnHome}
+        onLogout={handleLogout}
       />
 
       <main className="mx-auto w-full max-w-3xl flex-1 px-4 py-6 sm:px-6 sm:py-8">
         {activeTab === 'employee' && (
           <>
-            {employeeStep === 'welcome' && (
-              <WelcomeScreen
-                employee={activeEmployee}
-                roster={roster}
-                onStartVerification={handleStartVerification}
-                onSwitchEmployee={handleSwitchEmployee}
-                onViewTeamProgress={() => handleSelectTab('progress')}
-              />
-            )}
+            {!isLoggedIn ? (
+              <LoginScreen roster={roster} onLoginSuccess={handleLoginSuccess} />
+            ) : (
+              <>
+                {employeeStep === 'welcome' && (
+                  <WelcomeScreen
+                    employee={activeEmployee}
+                    roster={roster}
+                    onStartVerification={handleStartVerification}
+                    onSwitchEmployee={handleSwitchEmployee}
+                    onViewTeamProgress={() => handleSelectTab('progress')}
+                  />
+                )}
 
-            {employeeStep === 'personal' && draft && (
-              <PersonalDetailsScreen
-                draft={draft}
-                existingOtherIds={roster
-                  .filter((emp) => emp.employee_id !== draft.originalEmployeeId)
-                  .map((emp) => emp.employee_id)}
-                onBack={() => setEmployeeStep('welcome')}
-                onContinue={handlePersonalContinue}
-              />
-            )}
+                {employeeStep === 'personal' && draft && (
+                  <PersonalDetailsScreen
+                    draft={draft}
+                    existingOtherIds={roster
+                      .filter((emp) => emp.employee_id !== draft.originalEmployeeId)
+                      .map((emp) => emp.employee_id)}
+                    onBack={() => setEmployeeStep('welcome')}
+                    onContinue={handlePersonalContinue}
+                  />
+                )}
 
-            {employeeStep === 'dependents' && draft && (
-              <DependentsScreen
-                draft={draft}
-                onBack={handleDependentsBack}
-                onContinue={handleDependentsContinue}
-              />
-            )}
+                {employeeStep === 'dependents' && draft && (
+                  <DependentsScreen
+                    draft={draft}
+                    onBack={handleDependentsBack}
+                    onContinue={handleDependentsContinue}
+                  />
+                )}
 
-            {employeeStep === 'review' && draft && (
-              <ReviewScreen
-                draft={draft}
-                roster={roster}
-                onEditPersonal={() => setEmployeeStep('personal')}
-                onEditDependents={() => setEmployeeStep('dependents')}
-                onConfirmSubmit={handleConfirmSubmit}
-                confirmedResult={confirmedResult}
-                onReturnHome={handleReturnHome}
-                onViewTeamProgress={() => handleSelectTab('progress')}
-                onOpenAdmin={() => handleSelectTab('admin')}
-              />
+                {employeeStep === 'review' && draft && (
+                  <ReviewScreen
+                    draft={draft}
+                    roster={roster}
+                    onEditPersonal={() => setEmployeeStep('personal')}
+                    onEditDependents={() => setEmployeeStep('dependents')}
+                    onConfirmSubmit={handleConfirmSubmit}
+                    confirmedResult={confirmedResult}
+                    onReturnHome={handleReturnHome}
+                    onViewTeamProgress={() => handleSelectTab('progress')}
+                    onOpenAdmin={() => handleSelectTab('admin')}
+                  />
+                )}
+              </>
             )}
           </>
         )}

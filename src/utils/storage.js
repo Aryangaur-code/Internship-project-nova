@@ -2,6 +2,7 @@ import { buildInitialRoster, DEFAULT_DEMO_EMPLOYEE_ID } from '../data/demoData';
 
 const ROSTER_STORAGE_KEY = 'nova_demo_roster_v2';
 const ACTIVE_ID_STORAGE_KEY = 'nova_demo_active_employee_id_v1';
+const LOGGED_IN_STORAGE_KEY = 'nova_demo_logged_in_v1';
 
 /**
  * Loads the demo employee roster from LocalStorage, falling back to seed dummy data.
@@ -68,6 +69,28 @@ export function loadActiveEmployeeId(roster) {
 export function saveActiveEmployeeId(employeeId) {
   try {
     window.localStorage.setItem(ACTIVE_ID_STORAGE_KEY, employeeId);
+  } catch {
+    // Ignore storage errors
+  }
+}
+
+/**
+ * Loads whether a simulated employee is currently signed in.
+ */
+export function loadLoggedInState() {
+  try {
+    return window.localStorage.getItem(LOGGED_IN_STORAGE_KEY) === 'true';
+  } catch {
+    return false;
+  }
+}
+
+/**
+ * Saves simulated login state in LocalStorage.
+ */
+export function saveLoggedInState(isLoggedIn) {
+  try {
+    window.localStorage.setItem(LOGGED_IN_STORAGE_KEY, isLoggedIn ? 'true' : 'false');
   } catch {
     // Ignore storage errors
   }
