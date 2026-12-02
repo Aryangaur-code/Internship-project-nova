@@ -1,0 +1,433 @@
+{
+  "dataset_name": "Nova Employee Verification Portal - Synthetic Demo Dataset",
+  "version": "1.0",
+  "notice": "All records are fictional demo data. Contact numbers are placeholders only. Do not use for real insurance enrollment.",
+  "employee_count": 30,
+  "employees": [
+    {
+      "employee_id": "DEMO1001",
+      "employee_name": "Aarav Mehta",
+      "employee_dob": "1998-04-12",
+      "contact_number": "0000001001",
+      "department": "Engineering",
+      "verification_status": "Verified",
+      "dependents": [
+        {
+          "dependent_name": "Ananya Mehta",
+          "relationship": "Spouse",
+          "dependent_dob": "1999-07-21"
+        }
+      ]
+    },
+    {
+      "employee_id": "DEMO1002",
+      "employee_name": "Diya Sharma",
+      "employee_dob": "1997-11-03",
+      "contact_number": "0000001002",
+      "department": "HR",
+      "verification_status": "Pending",
+      "dependents": []
+    },
+    {
+      "employee_id": "DEMO1003",
+      "employee_name": "Kabir Verma",
+      "employee_dob": "1996-02-18",
+      "contact_number": "0000001003",
+      "department": "Finance",
+      "verification_status": "Verified",
+      "dependents": [
+        {
+          "dependent_name": "Mira Verma",
+          "relationship": "Spouse",
+          "dependent_dob": "1997-08-09"
+        },
+        {
+          "dependent_name": "Ishaan Verma",
+          "relationship": "Child",
+          "dependent_dob": "2021-05-14"
+        }
+      ]
+    },
+    {
+      "employee_id": "DEMO1004",
+      "employee_name": "Aryan Gaur",
+      "employee_dob": "1999-06-25",
+      "contact_number": "0000001004",
+      "department": "Sales",
+      "verification_status": "Pending",
+      "dependents": [
+        {
+          "dependent_name": "Rohan Singh",
+          "relationship": "Spouse",
+          "dependent_dob": "1998-12-02"
+        }
+      ]
+    },
+    {
+      "employee_id": "DEMO1005",
+      "employee_name": "Vivaan Gupta",
+      "employee_dob": "1995-09-14",
+      "contact_number": "0000001005",
+      "department": "Operations",
+      "verification_status": "Verified",
+      "dependents": [
+        {
+          "dependent_name": "Naina Gupta",
+          "relationship": "Spouse",
+          "dependent_dob": "1996-03-11"
+        },
+        {
+          "dependent_name": "Avi Gupta",
+          "relationship": "Child",
+          "dependent_dob": "2020-10-08"
+        },
+        {
+          "dependent_name": "Tara Gupta",
+          "relationship": "Child",
+          "dependent_dob": "2023-01-19"
+        }
+      ]
+    },
+    {
+      "employee_id": "DEMO1006",
+      "employee_name": "Ira Kapoor",
+      "employee_dob": "1998-01-30",
+      "contact_number": "0000001006",
+      "department": "Engineering",
+      "verification_status": "Pending",
+      "dependents": []
+    },
+    {
+      "employee_id": "DEMO1007",
+      "employee_name": "Reyansh Jain",
+      "employee_dob": "1997-05-07",
+      "contact_number": "0000001007",
+      "department": "Marketing",
+      "verification_status": "Verified",
+      "dependents": [
+        {
+          "dependent_name": "Sana Jain",
+          "relationship": "Spouse",
+          "dependent_dob": "1998-09-16"
+        }
+      ]
+    },
+    {
+      "employee_id": "DEMO1008",
+      "employee_name": "Aadhya Rao",
+      "employee_dob": "1996-12-19",
+      "contact_number": "0000001008",
+      "department": "Finance",
+      "verification_status": "Verified",
+      "dependents": [
+        {
+          "dependent_name": "Arjun Rao",
+          "relationship": "Child",
+          "dependent_dob": "2022-04-03"
+        }
+      ]
+    },
+    {
+      "employee_id": "DEMO1009",
+      "employee_name": "Advik Nair",
+      "employee_dob": "1999-03-22",
+      "contact_number": "0000001009",
+      "department": "Operations",
+      "verification_status": "Pending",
+      "dependents": []
+    },
+    {
+      "employee_id": "DEMO1010",
+      "employee_name": "Myra Iyer",
+      "employee_dob": "1995-07-08",
+      "contact_number": "0000001010",
+      "department": "HR",
+      "verification_status": "Verified",
+      "dependents": [
+        {
+          "dependent_name": "Kian Iyer",
+          "relationship": "Spouse",
+          "dependent_dob": "1994-11-27"
+        }
+      ]
+    },
+    {
+      "employee_id": "DEMO1011",
+      "employee_name": "Arjun Malhotra",
+      "employee_dob": "1994-10-16",
+      "contact_number": "0000001011",
+      "department": "Engineering",
+      "verification_status": "Pending",
+      "dependents": [
+        {
+          "dependent_name": "Riya Malhotra",
+          "relationship": "Spouse",
+          "dependent_dob": "1996-02-06"
+        },
+        {
+          "dependent_name": "Neil Malhotra",
+          "relationship": "Child",
+          "dependent_dob": "2020-06-17"
+        }
+      ]
+    },
+    {
+      "employee_id": "DEMO1012",
+      "employee_name": "Sara Khan",
+      "employee_dob": "1998-08-04",
+      "contact_number": "0000001012",
+      "department": "Sales",
+      "verification_status": "Verified",
+      "dependents": []
+    },
+    {
+      "employee_id": "DEMO1013",
+      "employee_name": "Atharv Das",
+      "employee_dob": "1997-01-12",
+      "contact_number": "0000001013",
+      "department": "Finance",
+      "verification_status": "Pending",
+      "dependents": [
+        {
+          "dependent_name": "Tia Das",
+          "relationship": "Child",
+          "dependent_dob": "2021-09-25"
+        }
+      ]
+    },
+    {
+      "employee_id": "DEMO1014",
+      "employee_name": "Kiara Menon",
+      "employee_dob": "1996-04-29",
+      "contact_number": "0000001014",
+      "department": "Marketing",
+      "verification_status": "Verified",
+      "dependents": [
+        {
+          "dependent_name": "Dev Menon",
+          "relationship": "Spouse",
+          "dependent_dob": "1995-12-13"
+        }
+      ]
+    },
+    {
+      "employee_id": "DEMO1015",
+      "employee_name": "Dhruv Sethi",
+      "employee_dob": "1993-02-11",
+      "contact_number": "0000001015",
+      "department": "Operations",
+      "verification_status": "Verified",
+      "dependents": [
+        {
+          "dependent_name": "Meera Sethi",
+          "relationship": "Spouse",
+          "dependent_dob": "1994-05-20"
+        },
+        {
+          "dependent_name": "Aarush Sethi",
+          "relationship": "Child",
+          "dependent_dob": "2019-08-30"
+        }
+      ]
+    },
+    {
+      "employee_id": "DEMO1016",
+      "employee_name": "Navya Bose",
+      "employee_dob": "1999-09-02",
+      "contact_number": "0000001016",
+      "department": "Engineering",
+      "verification_status": "Pending",
+      "dependents": []
+    },
+    {
+      "employee_id": "DEMO1017",
+      "employee_name": "Ishaan Kulkarni",
+      "employee_dob": "1995-12-06",
+      "contact_number": "0000001017",
+      "department": "Sales",
+      "verification_status": "Verified",
+      "dependents": [
+        {
+          "dependent_name": "Avni Kulkarni",
+          "relationship": "Spouse",
+          "dependent_dob": "1997-04-14"
+        }
+      ]
+    },
+    {
+      "employee_id": "DEMO1018",
+      "employee_name": "Saanvi Reddy",
+      "employee_dob": "1998-05-23",
+      "contact_number": "0000001018",
+      "department": "HR",
+      "verification_status": "Pending",
+      "dependents": [
+        {
+          "dependent_name": "Ritvik Reddy",
+          "relationship": "Child",
+          "dependent_dob": "2022-02-10"
+        }
+      ]
+    },
+    {
+      "employee_id": "DEMO1019",
+      "employee_name": "Rudra Chawla",
+      "employee_dob": "1996-07-17",
+      "contact_number": "0000001019",
+      "department": "Finance",
+      "verification_status": "Verified",
+      "dependents": []
+    },
+    {
+      "employee_id": "DEMO1020",
+      "employee_name": "Pari Bhatia",
+      "employee_dob": "1997-03-09",
+      "contact_number": "0000001020",
+      "department": "Operations",
+      "verification_status": "Pending",
+      "dependents": [
+        {
+          "dependent_name": "Yash Bhatia",
+          "relationship": "Spouse",
+          "dependent_dob": "1996-10-01"
+        },
+        {
+          "dependent_name": "Aanya Bhatia",
+          "relationship": "Child",
+          "dependent_dob": "2021-12-04"
+        }
+      ]
+    },
+    {
+      "employee_id": "DEMO1021",
+      "employee_name": "Vihaan Pillai",
+      "employee_dob": "1994-11-28",
+      "contact_number": "0000001021",
+      "department": "Marketing",
+      "verification_status": "Verified",
+      "dependents": [
+        {
+          "dependent_name": "Tara Pillai",
+          "relationship": "Spouse",
+          "dependent_dob": "1995-06-22"
+        }
+      ]
+    },
+    {
+      "employee_id": "DEMO1022",
+      "employee_name": "Aisha Fernandes",
+      "employee_dob": "1999-02-14",
+      "contact_number": "0000001022",
+      "department": "Engineering",
+      "verification_status": "Pending",
+      "dependents": []
+    },
+    {
+      "employee_id": "DEMO1023",
+      "employee_name": "Krish Arora",
+      "employee_dob": "1995-04-05",
+      "contact_number": "0000001023",
+      "department": "Sales",
+      "verification_status": "Verified",
+      "dependents": [
+        {
+          "dependent_name": "Nia Arora",
+          "relationship": "Child",
+          "dependent_dob": "2023-03-16"
+        }
+      ]
+    },
+    {
+      "employee_id": "DEMO1024",
+      "employee_name": "Rhea Thomas",
+      "employee_dob": "1996-09-21",
+      "contact_number": "0000001024",
+      "department": "HR",
+      "verification_status": "Verified",
+      "dependents": [
+        {
+          "dependent_name": "Neil Thomas",
+          "relationship": "Spouse",
+          "dependent_dob": "1994-01-31"
+        }
+      ]
+    },
+    {
+      "employee_id": "DEMO1025",
+      "employee_name": "Om Prakash",
+      "employee_dob": "1997-12-01",
+      "contact_number": "0000001025",
+      "department": "Finance",
+      "verification_status": "Pending",
+      "dependents": []
+    },
+    {
+      "employee_id": "DEMO1026",
+      "employee_name": "Tanya Desai",
+      "employee_dob": "1998-06-13",
+      "contact_number": "0000001026",
+      "department": "Operations",
+      "verification_status": "Verified",
+      "dependents": [
+        {
+          "dependent_name": "Aarav Desai",
+          "relationship": "Spouse",
+          "dependent_dob": "1997-08-18"
+        },
+        {
+          "dependent_name": "Mahi Desai",
+          "relationship": "Child",
+          "dependent_dob": "2020-02-23"
+        }
+      ]
+    },
+    {
+      "employee_id": "DEMO1027",
+      "employee_name": "Yuvaan Roy",
+      "employee_dob": "1995-08-26",
+      "contact_number": "0000001027",
+      "department": "Marketing",
+      "verification_status": "Pending",
+      "dependents": []
+    },
+    {
+      "employee_id": "DEMO1028",
+      "employee_name": "Anvi Saxena",
+      "employee_dob": "1999-01-05",
+      "contact_number": "0000001028",
+      "department": "Engineering",
+      "verification_status": "Verified",
+      "dependents": [
+        {
+          "dependent_name": "Kabir Saxena",
+          "relationship": "Spouse",
+          "dependent_dob": "1998-03-29"
+        }
+      ]
+    },
+    {
+      "employee_id": "DEMO1029",
+      "employee_name": "Shaurya Gill",
+      "employee_dob": "1994-05-19",
+      "contact_number": "0000001029",
+      "department": "Sales",
+      "verification_status": "Pending",
+      "dependents": [
+        {
+          "dependent_name": "Inaaya Gill",
+          "relationship": "Child",
+          "dependent_dob": "2022-07-07"
+        }
+      ]
+    },
+    {
+      "employee_id": "DEMO1030",
+      "employee_name": "Meher Joshi",
+      "employee_dob": "1997-10-10",
+      "contact_number": "0000001030",
+      "department": "Operations",
+      "verification_status": "Verified",
+      "dependents": []
+    }
+  ]
+}
